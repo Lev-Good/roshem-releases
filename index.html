@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רושם לניהול זמן</title>
+<meta name="claude:search" content="דף נחיתה בעברית לתוכנת רושם, תוכנה חינמית ל-Windows לרישום שעות עבודה, לקוחות, תשלומים והוצאות. הדף מציג צילומי מסך אמיתיים בבהיר ובכהה, ארבעה סרטוני הדרכה קצרים עם כיתוב, רשימת יכולות וכפתור הורדה. עיצוב בטורקיז כהה ולבן, בסגנון דף מוצר של תוכנה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1615);--ink:light-dark(#0e1a19,#e8f1ef);--mute:light-dark(#4d5f5c,#a3b6b2);
+--deep:light-dark(#0f3e3a,#0a2b28);--soft:light-dark(#e9f3f1,#11211f);--line:light-dark(#d6e4e1,#1f3532);
+--acc:#f2b544;--accink:#2a1d00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .l{display:none}:root:not([data-theme=light]) .d{display:block}}
+:root[data-theme=dark] .l{display:none}:root[data-theme=dark] .d{display:block}
+
+/* top */
+.top{background:var(--deep);color:#fff;padding-bottom:0}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto clamp(32px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;margin-inline-end:auto}
+.brand img{width:36px;height:36px}
+nav a.lk{text-decoration:none;opacity:.85;padding:10px 4px}
+nav a.lk:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn.go{background:var(--acc);color:var(--accink)}
+.btn.go:hover{background:#ffc75e}
+.btn.gh{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.btn.gh:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(40px,6vw,96px)}
+.hero h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.5px}
+.hero p{font-size:20px;opacity:.88;margin:18px 0 30px;max-width:30ch}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.shot{position:relative}
+.win{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-bottom:0}
+.float{position:absolute;inset-inline-end:-3%;top:-9%;width:min(44%,300px);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .txt{padding-bottom:8px}.float{top:-6%;inset-inline-end:0}}
+
+/* facts */
+.facts{background:var(--soft)}
+.facts ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px}
+.facts li{font-size:clamp(20px,2.2vw,26px);font-weight:700}
+.facts li span{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+@media(max-width:760px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+/* videos */
+.hd{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.hd p{color:var(--mute);font-size:18px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.vid video{width:100%;aspect-ratio:1200/760;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.vid h3{margin-top:14px;font-size:21px}
+.vid p{color:var(--mute)}
+@media(max-width:700px){.vids{grid-template-columns:1fr}}
+
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.feat:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.feat:nth-of-type(even) .t{order:2}
+.feat .t p{color:var(--mute);margin-top:12px;font-size:18px}
+.feat .t b{display:inline-block;margin-bottom:10px;color:var(--deep);background:light-dark(#fff3d6,#3a2c0a);color:light-dark(#6b4700,#ffd27a);font-size:14px;padding:3px 10px;border-radius:99px}
+.pic{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px light-dark(rgba(15,62,58,.12),rgba(0,0,0,.4))}
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.styles figure{margin:0}
+.styles img{border-radius:12px;border:1px solid var(--line)}
+.styles figcaption{font-size:15px;color:var(--mute);margin-top:6px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.feat,.feat:nth-of-type(even){grid-template-columns:1fr}.feat:nth-of-type(even) .t{order:0}}
+
+/* more */
+.more{background:var(--soft)}
+.more ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px}
+.more li{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+.more li strong{display:block}
+.more li span{color:var(--mute);font-size:16px}
+@media(max-width:800px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.more ul{grid-template-columns:1fr}}
+
+/* download */
+.dl{background:var(--deep);color:#fff;text-align:center}
+.dl img{width:84px;height:84px;margin:0 auto 18px}
+.dl p{opacity:.85;margin:14px 0 28px;font-size:19px}
+.dl .row{justify-content:center}
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <nav>
+    <a class="brand" href="#"><img src="img/icon.png" alt="">רושם</a>
+    <a class="lk" href="#videos">סרטונים</a>
+    <a class="lk" href="#features">יכולות</a>
+    <a class="btn go" href="https://github.com/Lev-Good/worktime-releases/releases">הורדה חינם</a>
+  </nav>
+  <div class="hero">
+    <div class="txt">
+      <h1>שעות, לקוחות וכסף. במקום אחד.</h1>
+      <p>מפעילים שעון, ורושם מחשב כמה מגיע לך. חינם, ל-Windows.</p>
+      <div class="row">
+        <a class="btn go" href="https://github.com/Lev-Good/worktime-releases/releases">הורדה חינם</a>
+        <a class="btn gh" href="#videos">צפייה בסרטונים</a>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="win">
+        <img class="l" src="img/light-work.webp" alt="מסך העבודה של רושם עם שעון רץ">
+        <img class="d" src="img/dark-work.webp" alt="מסך העבודה של רושם במצב כהה">
+      </div>
+      <div class="float">
+        <img class="l" src="img/fl-light-card.webp" alt="השעון הצף של רושם">
+        <img class="d" src="img/fl-dark-card.webp" alt="השעון הצף של רושם במצב כהה">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band facts">
+  <ul>
+    <li>חינם<span>בלי מנוי</span></li>
+    <li>בעברית<span>מימין לשמאל, עם תאריך עברי</span></li>
+    <li>הנתונים אצלך<span>שמורים במחשב שלך</span></li>
+    <li>קלה ומהירה<span>מתקין קטן, בלי הרשאות מנהל</span></li>
+  </ul>
+</section>
+
+<section class="band" id="videos">
+  <div class="in">
+    <div class="hd">
+      <h2>רואים איך זה עובד</h2>
+      <p>ארבעה סרטונים קצרים. פחות מדקה כל אחד.</p>
+    </div>
+    <div class="vids">
+      <div class="vid">
+        <video controls preload="none" playsinline poster="vid/timer.webp" src="vid/timer.mp4"></video>
+        <h3>שעון בלחיצה</h3>
+        <p>התחלה, הפסקה, סיום. הסכום מחושב מיד.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="vid/clients.webp" src="vid/clients.mp4"></video>
+        <h3>לקוח חדש</h3>
+        <p>שם, עבודה ותעריף. עשר שניות.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="vid/journal.webp" src="vid/journal.mp4"></video>
+        <h3>יומן וגרפים</h3>
+        <p>רשימה, לוח חודשי וגרפים. כל שעה וכל שקל.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="vid/ai.webp" src="vid/ai.mp4"></video>
+        <h3>עוזר AI</h3>
+        <p>שואלים בעברית. כל שינוי מחכה לאישור שלך.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="in">
+    <div class="hd"><h2>כל מה שעצמאי צריך</h2></div>
+
+    <article class="feat">
+      <div class="t">
+        <b>שעון צף</b>
+        <h3>תמיד למעלה. ארבעה סגנונות.</h3>
+        <p>שעון קטן מעל כל החלונות. עצירה והמשך גם מסמל התוכנה בשורת המשימות, או ב-Ctrl+Alt+Space.</p>
+      </div>
+      <div class="styles">
+        <figure><img class="l" src="img/fl-light-capsule.webp" alt=""><img class="d" src="img/fl-dark-capsule.webp" alt=""><figcaption>קפסולה</figcaption></figure>
+        <figure><img class="l" src="img/fl-light-ring.webp" alt=""><img class="d" src="img/fl-dark-ring.webp" alt=""><figcaption>טבעת</figcaption></figure>
+        <figure><img class="l" src="img/fl-light-card.webp" alt=""><img class="d" src="img/fl-dark-card.webp" alt=""><figcaption>כרטיס</figcaption></figure>
+        <figure><img class="l" src="img/fl-light-digits.webp" alt=""><img class="d" src="img/fl-dark-digits.webp" alt=""><figcaption>ספרות</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>לקוחות ועבודות</b>
+        <h3>תעריף, תקציב וחוב. לכל לקוח.</h3>
+        <p>רואים כמה שעות נשארו בתקציב, וכמה עוד לא שולם. תעריף שהשתנה לא נוגע בשעות שכבר נרשמו.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-clients.webp" alt="מסך לקוחות ועבודות"><img class="d" src="img/dark-clients.webp" alt="מסך לקוחות ועבודות במצב כהה"></div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>יומן</b>
+        <h3>לוח חודשי. תאריך עברי.</h3>
+        <p>רשימה, לוח שנה וגרפים. סימון "שולם", רישום תשלום, ייצוא ודוח להדפסה.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-calendar.webp" alt="לוח שנה חודשי ביומן"><img class="d" src="img/dark-calendar.webp" alt="לוח שנה חודשי ביומן במצב כהה"></div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>הספקים</b>
+        <h3>יעד ליום, לשבוע ולחודש.</h3>
+        <p>בשעות או בשקלים, לכל העבודה או ללקוח אחד. רואים מיד כמה נשאר.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-goals.webp" alt="מסך הספקים ויעדים"><img class="d" src="img/dark-goals.webp" alt="מסך הספקים ויעדים במצב כהה"></div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>הוצאות ורווח</b>
+        <h3>רווח אמיתי. לפי לקוח.</h3>
+        <p>הכנסות פחות הוצאות, לפי לקוח, עבודה או חודש. ייצוא לאקסל בלחיצה.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-expenses.webp" alt="מסך הוצאות ורווח"><img class="d" src="img/dark-expenses.webp" alt="מסך הוצאות ורווח במצב כהה"></div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>תזכורות</b>
+        <h3>לא שוכחים חשבונית.</h3>
+        <p>הערה או תזכורת לשעה קבועה, מחוברת ללקוח או לעבודה.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-notes.webp" alt="מסך תזכורות והערות"><img class="d" src="img/dark-notes.webp" alt="מסך תזכורות והערות במצב כהה"></div>
+    </article>
+
+    <article class="feat">
+      <div class="t">
+        <b>צ'אט AI</b>
+        <h3>שואלים. הוא עושה. אתה מאשר.</h3>
+        <p>"כמה הרווחתי החודש?" או "תזכיר לי מחר". כל שינוי מחכה לאישור. עובד עם מפתח Gemini או OpenAI משלך.</p>
+      </div>
+      <div class="pic"><img class="l" src="img/light-ai.webp" alt="צ'אט AI עם כרטיס אישור"><img class="d" src="img/dark-ai.webp" alt="צ'אט AI במצב כהה"></div>
+    </article>
+  </div>
+</section>
+
+<section class="band more">
+  <div class="in">
+    <h2>ועוד בפנים</h2>
+    <ul>
+      <li><strong>עבודות במקביל</strong><span>כמה שעונים בבת אחת</span></li>
+      <li><strong>תפריט בשורת המשימות</strong><span>הכול בלי לפתוח חלון</span></li>
+      <li><strong>גיבוי</strong><span>מקומי ול-Google Drive</span></li>
+      <li><strong>דוחות</strong><span>הדפסה, PDF ואקסל</span></li>
+      <li><strong>חיפוש מהיר</strong><span>Ctrl+K מכל מקום</span></li>
+      <li><strong>בהיר וכהה</strong><span>לפי הטעם או לפי Windows</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dl" id="download">
+  <div class="in">
+    <img src="img/icon.png" alt="">
+    <h2>הורדה חינם</h2>
+    <p>ל-Windows 10 ו-11. התקנה למשתמש, בלי הרשאות מנהל.</p>
+    <div class="row"><a class="btn go" href="https://github.com/Lev-Good/worktime-releases/releases">להורדת הגרסה האחרונה</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 לב טוב דיגיטל. כל הזכויות שמורות.</span>
+  <span>התמונות והסרטונים מציגים נתוני דמה.</span>
+</footer>
+
+</body>
+</html>
