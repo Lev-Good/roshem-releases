@@ -1,8 +1,8 @@
-# WorkTime — קובצי התקנה
+# רושם — קובצי התקנה
 
 תוכנת Windows קלה ומהירה בעברית לניהול זמן עבודה: טיימר, לקוחות ועבודות, יומן שעות ותשלומים, שעון צף ודוחות ל-Excel ו-PDF.
 
-**[להורדת הגרסה האחרונה](https://github.com/Lev-Good/worktime-releases/releases/latest)**
+**[להורדת הגרסה האחרונה](https://github.com/Lev-Good/roshem-releases/releases/latest)**
 
 ## התקנה
 
